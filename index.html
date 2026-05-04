@@ -1,0 +1,1272 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ICTSAS309 – ICT Maintenance Interactive Activities</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;1,9..40,400&family=DM+Mono:wght@400;500&display=swap');
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --bg: #f5f3ee;
+    --surface: #ffffff;
+    --surface2: #f0ede6;
+    --border: #ddd9d0;
+    --text: #1a1916;
+    --text-muted: #6b6860;
+    --accent: #1d4ed8;
+    --accent-light: #dbeafe;
+    --accent-muted: #93c5fd;
+    --success: #166534;
+    --success-bg: #dcfce7;
+    --success-border: #86efac;
+    --danger: #991b1b;
+    --danger-bg: #fee2e2;
+    --danger-border: #fca5a5;
+    --warn: #92400e;
+    --warn-bg: #fef3c7;
+    --warn-border: #fcd34d;
+    --teal: #0f6e56;
+    --teal-bg: #e1f5ee;
+    --purple: #534ab7;
+    --purple-bg: #eeedfe;
+    --coral: #993c1d;
+    --coral-bg: #faece7;
+    --radius: 10px;
+    --radius-sm: 6px;
+    --shadow: 0 1px 3px rgba(0,0,0,0.08), 0 1px 2px rgba(0,0,0,0.06);
+  }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    font-size: 16px;
+    line-height: 1.6;
+    min-height: 100vh;
+  }
+
+  .page-header {
+    background: var(--text);
+    color: #fff;
+    padding: 2.5rem 2rem 2rem;
+    border-bottom: 3px solid var(--accent);
+  }
+  .page-header .kicker {
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--accent-muted);
+    margin-bottom: 0.5rem;
+  }
+  .page-header h1 { font-size: 1.7rem; font-weight: 600; line-height: 1.25; }
+  .page-header p { margin-top: 0.4rem; font-size: 0.95rem; color: #aaa; }
+
+  .nav-tabs {
+    background: var(--surface);
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    gap: 0;
+    overflow-x: auto;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+  }
+  .nav-tab {
+    padding: 0.85rem 1.25rem;
+    font-size: 0.85rem;
+    font-weight: 500;
+    color: var(--text-muted);
+    cursor: pointer;
+    border: none;
+    background: none;
+    border-bottom: 3px solid transparent;
+    white-space: nowrap;
+    transition: color 0.15s, border-color 0.15s;
+    font-family: 'DM Sans', sans-serif;
+  }
+  .nav-tab:hover { color: var(--text); background: var(--surface2); }
+  .nav-tab.active { color: var(--accent); border-bottom-color: var(--accent); }
+
+  .activity-panel { display: none; padding: 2rem 2rem 3rem; max-width: 860px; margin: 0 auto; }
+  .activity-panel.active { display: block; }
+
+  .activity-intro {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-left: 4px solid var(--accent);
+    border-radius: var(--radius);
+    padding: 1.25rem 1.5rem;
+    margin-bottom: 2rem;
+    box-shadow: var(--shadow);
+  }
+  .activity-intro .label {
+    font-size: 11px; font-weight: 600; letter-spacing: 0.1em;
+    text-transform: uppercase; color: var(--accent); margin-bottom: 0.3rem;
+  }
+  .activity-intro h2 { font-size: 1.15rem; font-weight: 600; margin-bottom: 0.4rem; }
+  .activity-intro p { font-size: 0.9rem; color: var(--text-muted); }
+
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 1.5rem;
+    margin-bottom: 1.25rem;
+    box-shadow: var(--shadow);
+  }
+
+  .q-number {
+    display: inline-flex; align-items: center; justify-content: center;
+    width: 28px; height: 28px;
+    background: var(--accent); color: #fff;
+    border-radius: 50%; font-size: 0.8rem; font-weight: 600;
+    flex-shrink: 0;
+  }
+  .q-head { display: flex; align-items: flex-start; gap: 0.75rem; margin-bottom: 1rem; }
+  .q-text { font-weight: 500; font-size: 0.95rem; line-height: 1.45; padding-top: 3px; }
+
+  .options { display: flex; flex-direction: column; gap: 0.5rem; }
+  .option {
+    display: flex; align-items: center; gap: 0.75rem;
+    padding: 0.75rem 1rem;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    cursor: pointer;
+    font-size: 0.9rem;
+    transition: border-color 0.15s, background 0.15s;
+    background: var(--bg);
+    user-select: none;
+  }
+  .option:hover:not(.locked) { border-color: var(--accent); background: var(--accent-light); }
+  .option.selected-correct { border-color: var(--success-border); background: var(--success-bg); color: var(--success); font-weight: 500; }
+  .option.selected-wrong { border-color: var(--danger-border); background: var(--danger-bg); color: var(--danger); }
+  .option.reveal-correct { border-color: var(--success-border); background: var(--success-bg); }
+  .option .opt-letter {
+    width: 22px; height: 22px; border-radius: 50%;
+    background: var(--border); color: var(--text-muted);
+    font-size: 0.75rem; font-weight: 600;
+    display: flex; align-items: center; justify-content: center; flex-shrink: 0;
+  }
+  .option.selected-correct .opt-letter { background: var(--success); color: #fff; }
+  .option.selected-wrong .opt-letter { background: var(--danger); color: #fff; }
+  .option.reveal-correct .opt-letter { background: var(--success); color: #fff; }
+
+  .feedback {
+    margin-top: 0.75rem; padding: 0.75rem 1rem;
+    border-radius: var(--radius-sm); font-size: 0.875rem;
+    display: none;
+  }
+  .feedback.show { display: block; }
+  .feedback.correct { background: var(--success-bg); color: var(--success); border: 1px solid var(--success-border); }
+  .feedback.wrong { background: var(--danger-bg); color: var(--danger); border: 1px solid var(--danger-border); }
+
+  .check-btn {
+    margin-top: 0.75rem;
+    padding: 0.55rem 1.25rem;
+    background: var(--accent);
+    color: #fff;
+    border: none;
+    border-radius: var(--radius-sm);
+    font-size: 0.875rem;
+    font-weight: 500;
+    cursor: pointer;
+    font-family: 'DM Sans', sans-serif;
+    transition: opacity 0.15s;
+  }
+  .check-btn:hover { opacity: 0.85; }
+  .check-btn:disabled { opacity: 0.4; cursor: default; }
+
+  .score-bar {
+    display: flex; align-items: center; gap: 1rem;
+    padding: 1rem 1.5rem;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    margin-bottom: 1.5rem;
+    box-shadow: var(--shadow);
+  }
+  .score-bar .score-label { font-size: 0.85rem; color: var(--text-muted); }
+  .score-bar .score-val { font-size: 1.1rem; font-weight: 600; color: var(--accent); }
+  .progress-track {
+    flex: 1; height: 6px;
+    background: var(--border); border-radius: 3px; overflow: hidden;
+  }
+  .progress-fill { height: 100%; background: var(--accent); border-radius: 3px; transition: width 0.3s; }
+
+  .maintenance-grid {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 1rem; margin-bottom: 1.5rem;
+  }
+  .maint-card {
+    background: var(--surface);
+    border: 2px solid var(--border);
+    border-radius: var(--radius);
+    padding: 1.25rem;
+    cursor: pointer;
+    transition: border-color 0.15s, transform 0.1s;
+    text-align: center;
+    box-shadow: var(--shadow);
+    user-select: none;
+  }
+  .maint-card:hover { transform: translateY(-2px); border-color: var(--accent); }
+  .maint-card.selected { border-color: var(--accent); background: var(--accent-light); }
+  .maint-card .maint-icon { font-size: 1.8rem; margin-bottom: 0.5rem; }
+  .maint-card .maint-name { font-weight: 600; font-size: 0.9rem; margin-bottom: 0.25rem; }
+  .maint-card .maint-desc { font-size: 0.78rem; color: var(--text-muted); line-height: 1.4; }
+
+  .scenario-box {
+    background: var(--warn-bg);
+    border: 1px solid var(--warn-border);
+    border-radius: var(--radius);
+    padding: 1.25rem 1.5rem;
+    margin-bottom: 1.5rem;
+  }
+  .scenario-box .scenario-label {
+    font-size: 11px; font-weight: 600; text-transform: uppercase;
+    letter-spacing: 0.1em; color: var(--warn); margin-bottom: 0.4rem;
+  }
+  .scenario-box h3 { font-size: 1rem; font-weight: 600; margin-bottom: 0.4rem; }
+  .scenario-box p { font-size: 0.9rem; line-height: 1.5; }
+
+  .drag-zone {
+    border: 2px dashed var(--border);
+    border-radius: var(--radius);
+    min-height: 80px;
+    padding: 0.75rem;
+    display: flex; flex-wrap: wrap; gap: 0.5rem; align-content: flex-start;
+    transition: border-color 0.15s, background 0.15s;
+    background: var(--bg);
+  }
+  .drag-zone.drag-over { border-color: var(--accent); background: var(--accent-light); }
+
+  .drag-item {
+    padding: 0.4rem 0.75rem;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    font-size: 0.82rem; font-weight: 500;
+    cursor: grab;
+    box-shadow: var(--shadow);
+    user-select: none;
+    transition: opacity 0.15s, transform 0.1s;
+  }
+  .drag-item:active { cursor: grabbing; opacity: 0.7; }
+  .drag-item.dragging { opacity: 0.4; transform: scale(0.97); }
+  .drag-item.correct-placed { background: var(--success-bg); border-color: var(--success-border); color: var(--success); }
+  .drag-item.wrong-placed { background: var(--danger-bg); border-color: var(--danger-border); color: var(--danger); }
+
+  .sort-columns {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 1rem; margin-bottom: 1rem;
+  }
+  .sort-col { }
+  .sort-col-head {
+    padding: 0.6rem 0.75rem;
+    border-radius: var(--radius-sm) var(--radius-sm) 0 0;
+    font-size: 0.82rem; font-weight: 600; text-align: center;
+    margin-bottom: 0;
+  }
+  .col-predictive .sort-col-head { background: var(--purple-bg); color: var(--purple); border: 1px solid #d4d0f8; border-bottom: none; }
+  .col-preventive .sort-col-head { background: var(--teal-bg); color: var(--teal); border: 1px solid #a0d8cc; border-bottom: none; }
+  .col-corrective .sort-col-head { background: var(--coral-bg); color: var(--coral); border: 1px solid #f2b9a0; border-bottom: none; }
+  .col-evolutionary .sort-col-head { background: var(--warn-bg); color: var(--warn); border: 1px solid var(--warn-border); border-bottom: none; }
+  .col-predictive .drag-zone { border-color: #d4d0f8; }
+  .col-preventive .drag-zone { border-color: #a0d8cc; }
+  .col-corrective .drag-zone { border-color: #f2b9a0; }
+  .col-evolutionary .drag-zone { border-color: var(--warn-border); }
+
+  .items-bank {
+    display: flex; flex-wrap: wrap; gap: 0.5rem;
+    padding: 1rem;
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    min-height: 60px;
+    margin-bottom: 1rem;
+  }
+
+  .scenario-choices { display: flex; flex-direction: column; gap: 0.6rem; margin-top: 0.75rem; }
+  .sc-choice {
+    padding: 0.7rem 1rem;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    background: var(--bg);
+    cursor: pointer;
+    font-size: 0.875rem;
+    transition: border-color 0.15s, background 0.15s;
+    display: flex; align-items: flex-start; gap: 0.5rem;
+  }
+  .sc-choice:hover:not(.locked) { border-color: var(--accent); background: var(--accent-light); }
+  .sc-choice.sc-correct { border-color: var(--success-border); background: var(--success-bg); color: var(--success); }
+  .sc-choice.sc-wrong { border-color: var(--danger-border); background: var(--danger-bg); color: var(--danger); }
+
+  .match-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-bottom: 1rem; }
+  .match-left, .match-right { display: flex; flex-direction: column; gap: 0.5rem; }
+  .match-term {
+    padding: 0.65rem 0.9rem;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    font-size: 0.875rem; font-weight: 500;
+    cursor: pointer;
+    transition: border-color 0.15s, background 0.15s;
+  }
+  .match-term.selected { border-color: var(--accent); background: var(--accent-light); }
+  .match-term.matched-correct { border-color: var(--success-border); background: var(--success-bg); color: var(--success); cursor: default; }
+  .match-term.matched-wrong { border-color: var(--danger-border); background: var(--danger-bg); color: var(--danger); }
+  .match-def {
+    padding: 0.65rem 0.9rem;
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    font-size: 0.875rem;
+    cursor: pointer;
+    transition: border-color 0.15s, background 0.15s;
+    line-height: 1.4;
+  }
+  .match-def.selected { border-color: var(--accent); background: var(--accent-light); }
+  .match-def.matched-correct { border-color: var(--success-border); background: var(--success-bg); color: var(--success); cursor: default; }
+  .match-def.matched-wrong { border-color: var(--danger-border); background: var(--danger-bg); color: var(--danger); }
+
+  .results-panel {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 2rem;
+    text-align: center;
+    display: none;
+  }
+  .results-panel.show { display: block; }
+  .results-icon { font-size: 2.5rem; margin-bottom: 0.75rem; }
+  .results-panel h3 { font-size: 1.25rem; font-weight: 600; margin-bottom: 0.4rem; }
+  .results-panel p { color: var(--text-muted); font-size: 0.9rem; }
+  .results-score { font-size: 2.5rem; font-weight: 600; color: var(--accent); margin: 0.75rem 0; }
+
+  .reset-btn {
+    padding: 0.55rem 1.25rem;
+    background: none;
+    color: var(--accent);
+    border: 1px solid var(--accent);
+    border-radius: var(--radius-sm);
+    font-size: 0.875rem;
+    font-weight: 500;
+    cursor: pointer;
+    font-family: 'DM Sans', sans-serif;
+    margin-top: 1rem;
+    transition: background 0.15s, color 0.15s;
+  }
+  .reset-btn:hover { background: var(--accent-light); }
+
+  .tip-box {
+    background: var(--teal-bg);
+    border: 1px solid #9fe1cb;
+    border-radius: var(--radius-sm);
+    padding: 0.75rem 1rem;
+    font-size: 0.83rem;
+    color: var(--teal);
+    margin-top: 0.75rem;
+    display: none;
+  }
+  .tip-box.show { display: block; }
+
+  .badge {
+    display: inline-block; padding: 0.2rem 0.55rem;
+    font-size: 0.72rem; font-weight: 600; text-transform: uppercase;
+    letter-spacing: 0.06em; border-radius: 99px;
+  }
+  .badge-predictive { background: var(--purple-bg); color: var(--purple); }
+  .badge-preventive { background: var(--teal-bg); color: var(--teal); }
+  .badge-corrective { background: var(--coral-bg); color: var(--coral); }
+  .badge-evolutionary { background: var(--warn-bg); color: var(--warn); }
+
+  .scenario-nav {
+    display: flex; align-items: center; justify-content: space-between;
+    margin-top: 1rem;
+  }
+  .scenario-nav button {
+    padding: 0.5rem 1rem;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    font-size: 0.875rem;
+    cursor: pointer;
+    font-family: 'DM Sans', sans-serif;
+    transition: background 0.15s;
+  }
+  .scenario-nav button:hover { background: var(--surface2); }
+  .scenario-nav button:disabled { opacity: 0.4; cursor: default; }
+  .scenario-counter { font-size: 0.85rem; color: var(--text-muted); }
+
+  .summary-grid {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+    gap: 0.75rem; margin-bottom: 1.5rem;
+  }
+  .summary-card {
+    padding: 1rem;
+    border-radius: var(--radius);
+    text-align: center;
+    border: 1px solid transparent;
+  }
+  .summary-card .sc-icon { font-size: 1.4rem; margin-bottom: 0.4rem; }
+  .summary-card .sc-name { font-size: 0.8rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.08em; margin-bottom: 0.25rem; }
+  .summary-card .sc-def { font-size: 0.8rem; line-height: 1.4; }
+  .sc-pred { background: var(--purple-bg); border-color: #d4d0f8; color: var(--purple); }
+  .sc-prev { background: var(--teal-bg); border-color: #a0d8cc; color: var(--teal); }
+  .sc-corr { background: var(--coral-bg); border-color: #f2b9a0; color: var(--coral); }
+  .sc-evol { background: var(--warn-bg); border-color: var(--warn-border); color: var(--warn); }
+
+  .flashcard-container {
+    perspective: 1000px;
+    margin-bottom: 1.5rem;
+  }
+  .flashcard {
+    width: 100%; min-height: 180px;
+    position: relative;
+    transform-style: preserve-3d;
+    transition: transform 0.5s ease;
+    cursor: pointer;
+  }
+  .flashcard.flipped { transform: rotateY(180deg); }
+  .flashcard-front, .flashcard-back {
+    position: absolute; width: 100%; min-height: 180px;
+    backface-visibility: hidden;
+    border-radius: var(--radius);
+    display: flex; flex-direction: column;
+    align-items: center; justify-content: center;
+    padding: 1.5rem 2rem;
+    text-align: center;
+    border: 1px solid var(--border);
+    box-shadow: var(--shadow);
+  }
+  .flashcard-front {
+    background: var(--surface);
+  }
+  .flashcard-back {
+    background: var(--accent);
+    color: #fff;
+    transform: rotateY(180deg);
+  }
+  .flashcard-front .fc-hint { font-size: 0.78rem; color: var(--text-muted); margin-top: 0.75rem; }
+  .flashcard-front .fc-question { font-size: 1.05rem; font-weight: 500; }
+  .flashcard-back .fc-answer { font-size: 0.95rem; line-height: 1.5; }
+  .flashcard-nav {
+    display: flex; align-items: center; justify-content: space-between; gap: 1rem;
+    margin-bottom: 1.5rem;
+  }
+  .flashcard-nav button {
+    padding: 0.5rem 1.1rem;
+    background: var(--surface); border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    cursor: pointer; font-family: 'DM Sans', sans-serif;
+    font-size: 0.875rem;
+    transition: background 0.15s;
+  }
+  .flashcard-nav button:hover { background: var(--surface2); }
+  .flashcard-nav button:disabled { opacity: 0.4; cursor: default; }
+  .fc-progress { font-size: 0.85rem; color: var(--text-muted); }
+
+  @media (max-width: 600px) {
+    .activity-panel { padding: 1rem 1rem 2rem; }
+    .sort-columns { grid-template-columns: repeat(2, 1fr); }
+    .match-grid { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<div class="page-header">
+  <div class="kicker">ICTSAS309 – Maintain and repair ICT equipment and software</div>
+  <h1>Interactive Revision Activities</h1>
+  <p>Five activities to help you master hardware and software maintenance concepts</p>
+</div>
+
+<nav class="nav-tabs">
+  <button class="nav-tab active" onclick="showPanel('panel-flashcards', this)">1. Flashcards</button>
+  <button class="nav-tab" onclick="showPanel('panel-quiz', this)">2. Knowledge Quiz</button>
+  <button class="nav-tab" onclick="showPanel('panel-sort', this)">3. Maintenance Types</button>
+  <button class="nav-tab" onclick="showPanel('panel-match', this)">4. Term Matching</button>
+  <button class="nav-tab" onclick="showPanel('panel-scenario', this)">5. Scenario Challenge</button>
+</nav>
+
+<!-- ═══════════════════════════════════════════════════════
+     ACTIVITY 1: FLASHCARDS
+     ═══════════════════════════════════════════════════════ -->
+<div id="panel-flashcards" class="activity-panel active">
+  <div class="activity-intro">
+    <div class="label">Activity 1</div>
+    <h2>Flashcards – Key Concepts</h2>
+    <p>Click each card to reveal the answer. Use the arrows to move through all 14 cards. Great for quick revision before the quiz.</p>
+  </div>
+
+  <div class="flashcard-nav">
+    <button id="fc-prev" onclick="fcNav(-1)" disabled>← Previous</button>
+    <span class="fc-progress" id="fc-counter">Card 1 of 14</span>
+    <button id="fc-next" onclick="fcNav(1)">Next →</button>
+  </div>
+
+  <div class="flashcard-container">
+    <div class="flashcard" id="flashcard" onclick="flipCard()">
+      <div class="flashcard-front">
+        <div class="fc-question" id="fc-question">Loading...</div>
+        <div class="fc-hint">Click to reveal the answer</div>
+      </div>
+      <div class="flashcard-back">
+        <div class="fc-answer" id="fc-answer">Loading...</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════════════════
+     ACTIVITY 2: MULTIPLE CHOICE QUIZ
+     ═══════════════════════════════════════════════════════ -->
+<div id="panel-quiz" class="activity-panel">
+  <div class="activity-intro">
+    <div class="label">Activity 2</div>
+    <h2>Knowledge Quiz – Multiple Choice</h2>
+    <p>Test your understanding of hardware and software maintenance. Select an answer for each question, then check it.</p>
+  </div>
+
+  <div class="score-bar">
+    <div>
+      <div class="score-label">Score</div>
+      <div class="score-val" id="quiz-score">0 / 10</div>
+    </div>
+    <div class="progress-track">
+      <div class="progress-fill" id="quiz-progress" style="width:0%"></div>
+    </div>
+    <button class="reset-btn" onclick="resetQuiz()">Reset</button>
+  </div>
+
+  <div id="quiz-questions"></div>
+
+  <div class="results-panel" id="quiz-results">
+    <div class="results-icon" id="quiz-results-icon">🎉</div>
+    <h3 id="quiz-results-title">Activity complete!</h3>
+    <div class="results-score" id="quiz-results-score">0/10</div>
+    <p id="quiz-results-msg">Review the questions above and try again.</p>
+    <button class="reset-btn" onclick="resetQuiz()">Try Again</button>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════════════════
+     ACTIVITY 3: MAINTENANCE TYPES SORT
+     ═══════════════════════════════════════════════════════ -->
+<div id="panel-sort" class="activity-panel">
+  <div class="activity-intro">
+    <div class="label">Activity 3</div>
+    <h2>Maintenance Types – Drag and Sort</h2>
+    <p>Drag each task card into the correct maintenance type column. This activity focuses on the four key types of PC maintenance from ICTSAS309.</p>
+  </div>
+
+  <div class="summary-grid">
+    <div class="summary-card sc-pred">
+      <div class="sc-icon">📊</div>
+      <div class="sc-name">Predictive</div>
+      <div class="sc-def">Uses diagnostic tools and data analytics to anticipate failures before they occur</div>
+    </div>
+    <div class="summary-card sc-prev">
+      <div class="sc-icon">🛡️</div>
+      <div class="sc-name">Preventive</div>
+      <div class="sc-def">Regular scheduled actions to keep hardware and software in good working condition</div>
+    </div>
+    <div class="summary-card sc-corr">
+      <div class="sc-icon">🔧</div>
+      <div class="sc-name">Corrective</div>
+      <div class="sc-def">Applied when a problem occurs, to fix the issue and address the root cause</div>
+    </div>
+    <div class="summary-card sc-evol">
+      <div class="sc-icon">🚀</div>
+      <div class="sc-name">Evolutionary</div>
+      <div class="sc-def">Upgrades systems as technology advances and business needs change</div>
+    </div>
+  </div>
+
+  <h3 style="font-size:0.9rem; font-weight:600; margin-bottom:0.5rem;">Tasks to sort:</h3>
+  <div class="items-bank" id="sort-bank"></div>
+
+  <div class="sort-columns" id="sort-columns">
+    <div class="sort-col col-predictive">
+      <div class="sort-col-head">📊 Predictive</div>
+      <div class="drag-zone" id="zone-predictive" data-type="predictive" ondragover="allowDrop(event)" ondrop="dropItem(event)" ondragenter="dragEnter(event)" ondragleave="dragLeave(event)"></div>
+    </div>
+    <div class="sort-col col-preventive">
+      <div class="sort-col-head">🛡️ Preventive</div>
+      <div class="drag-zone" id="zone-preventive" data-type="preventive" ondragover="allowDrop(event)" ondrop="dropItem(event)" ondragenter="dragEnter(event)" ondragleave="dragLeave(event)"></div>
+    </div>
+    <div class="sort-col col-corrective">
+      <div class="sort-col-head">🔧 Corrective</div>
+      <div class="drag-zone" id="zone-corrective" data-type="corrective" ondragover="allowDrop(event)" ondrop="dropItem(event)" ondragenter="dragEnter(event)" ondragleave="dragLeave(event)"></div>
+    </div>
+    <div class="sort-col col-evolutionary">
+      <div class="sort-col-head">🚀 Evolutionary</div>
+      <div class="drag-zone" id="zone-evolutionary" data-type="evolutionary" ondragover="allowDrop(event)" ondrop="dropItem(event)" ondragenter="dragEnter(event)" ondragleave="dragLeave(event)"></div>
+    </div>
+  </div>
+
+  <div style="display:flex; gap:0.75rem; flex-wrap:wrap; margin-top:0.5rem;">
+    <button class="check-btn" onclick="checkSort()">Check Answers</button>
+    <button class="reset-btn" onclick="resetSort()">Reset</button>
+  </div>
+
+  <div class="feedback" id="sort-feedback" style="margin-top:1rem;"></div>
+</div>
+
+<!-- ═══════════════════════════════════════════════════════
+     ACTIVITY 4: TERM MATCHING
+     ═══════════════════════════════════════════════════════ -->
+<div id="panel-match" class="activity-panel">
+  <div class="activity-intro">
+    <div class="label">Activity 4</div>
+    <h2>Term Matching – Hardware and Software</h2>
+    <p>Match each ICT term on the left with its correct definition on the right. Click a term, then click its definition.</p>
+  </div>
+
+  <div class="score-bar">
+    <div>
+      <div class="score-label">Matched</div>
+      <div class="score-val" id="match-score">0 / 10</div>
+    </div>
+    <div class="progress-track">
+      <div class="progress-fill" id="match-progress" style="width:0%"></div>
+    </div>
+    <button class="reset-btn" onclick="resetMatch()">Reset</button>
+  </div>
+
+  <div class="match-grid">
+    <div class="match-left" id="match-terms"></div>
+    <div class="match-right" id="match-defs"></div>
+  </div>
+
+  <div class="feedback" id="match-feedback"></div>
+
+  <div class="results-panel" id="match-results">
+    <div class="results-icon">✅</div>
+    <h3>All matched!</h3>
+    <div class="results-score" id="match-results-score">10/10</div>
+    <p>Excellent work – you've matched all ICT terms correctly.</p>
+    <button class="reset-btn" onclick="resetMatch()">Try Again</button>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════════════════
+     ACTIVITY 5: SCENARIO CHALLENGE
+     ═══════════════════════════════════════════════════════ -->
+<div id="panel-scenario" class="activity-panel">
+  <div class="activity-intro">
+    <div class="label">Activity 5</div>
+    <h2>Scenario Challenge – What Would You Do?</h2>
+    <p>Read each workplace scenario and choose the best course of action. Apply your knowledge of ICT maintenance procedures, WHS standards, and organisational processes.</p>
+  </div>
+
+  <div class="score-bar">
+    <div>
+      <div class="score-label">Score</div>
+      <div class="score-val" id="sc-score">0 / 8</div>
+    </div>
+    <div class="progress-track">
+      <div class="progress-fill" id="sc-progress" style="width:0%"></div>
+    </div>
+    <button class="reset-btn" onclick="resetScenarios()">Reset</button>
+  </div>
+
+  <div id="scenario-content"></div>
+
+  <div class="scenario-nav">
+    <button id="sc-prev-btn" onclick="scNav(-1)" disabled>← Previous</button>
+    <span class="scenario-counter" id="sc-counter">Scenario 1 of 8</span>
+    <button id="sc-next-btn" onclick="scNav(1)">Next →</button>
+  </div>
+</div>
+
+<script>
+// ─── FLASHCARD DATA ──────────────────────────────────────────────────────────
+const flashcards = [
+  { q: "What are the four key types of PC maintenance?", a: "Predictive, Preventive, Corrective, and Evolutionary maintenance." },
+  { q: "What is the purpose of CHKDSK?", a: "It checks for and fixes file system errors on a storage drive, and can also scan HDDs for bad sectors (physical errors)." },
+  { q: "What does RAM stand for, and why is it described as 'volatile'?", a: "Random Access Memory. It is volatile because its contents are erased when the computer is powered off." },
+  { q: "What is the difference between an HDD and an SSD?", a: "HDDs use spinning magnetic disks — they are larger capacity but slower. SSDs use flash memory — they are faster but usually more expensive." },
+  { q: "What is a Service Level Agreement (SLA)?", a: "A contract that defines the level of service expected from a vendor, including metrics used to measure service quality, and remedies if service levels are not met." },
+  { q: "What is firmware?", a: "Permanent software programmed onto a piece of hardware (such as the BIOS on a motherboard). It should only be updated when instructed, as incorrect installation can 'brick' the device." },
+  { q: "What personal protective equipment (PPE) should be used when handling sensitive electronic components?", a: "Anti-static wrist straps and mats, safety glasses, and cut-resistant gloves when handling sharp components." },
+  { q: "Why should computers be cleaned of dust regularly, and how often in a standard office?", a: "Dust builds up and blocks airflow, causing overheating that can permanently damage components. In a typical office, cleaning is recommended approximately every six months." },
+  { q: "What is the 80 PLUS certification system used for?", a: "It rates the energy efficiency of Power Supply Units (PSUs). A higher rating (Bronze → Silver → Gold → Platinum → Titanium) means less energy waste." },
+  { q: "What is 'sanitisation' in the context of disposing of ICT equipment?", a: "The process of securely erasing all data from storage devices before disposal, to prevent sensitive or confidential information from being accessed." },
+  { q: "What should you gather before reporting a problem with ICT equipment to required personnel?", a: "Equipment ID, description of the issue and any error messages, troubleshooting steps taken, impact on users or business processes, and when the issue was first noticed." },
+  { q: "What is the motherboard's role in a computer system?", a: "It is the main printed circuit board that connects and allows communication between all essential components. It determines compatible CPUs, RAM, expansion cards, and the number of devices that can be connected." },
+  { q: "Name three steps to safely access the internal components of a computer.", a: "1. Turn the computer off. 2. Unplug the power cable. 3. Remove all external cables and attachments. (Also: move away from water/static risk, remove side panel screws, remove side panel.)" },
+  { q: "What is preventive maintenance for software?", a: "Regular scheduled actions such as applying OS updates, security patches, running disk cleanup, and performing data backups to keep software in good working condition." }
+];
+
+let fcIndex = 0;
+let fcFlipped = false;
+
+function renderCard() {
+  const card = flashcards[fcIndex];
+  document.getElementById('fc-question').textContent = card.q;
+  document.getElementById('fc-answer').textContent = card.a;
+  document.getElementById('fc-counter').textContent = `Card ${fcIndex + 1} of ${flashcards.length}`;
+  document.getElementById('fc-prev').disabled = fcIndex === 0;
+  document.getElementById('fc-next').disabled = fcIndex === flashcards.length - 1;
+  const el = document.getElementById('flashcard');
+  el.classList.remove('flipped');
+  fcFlipped = false;
+}
+
+function flipCard() {
+  const el = document.getElementById('flashcard');
+  el.classList.toggle('flipped');
+  fcFlipped = !fcFlipped;
+}
+
+function fcNav(dir) {
+  fcIndex = Math.max(0, Math.min(flashcards.length - 1, fcIndex + dir));
+  renderCard();
+}
+
+// ─── QUIZ DATA ────────────────────────────────────────────────────────────────
+const quizData = [
+  {
+    q: "Which storage type uses spinning magnetic disks and offers large capacity at lower cost?",
+    options: ["SSD", "HDD", "NVMe", "M.2"],
+    correct: 1,
+    explanation: "HDDs (Hard Disk Drives) use spinning magnetic disks. They offer larger capacities at lower prices but are slower than SSDs."
+  },
+  {
+    q: "What does the 80 PLUS certification system rate?",
+    options: ["CPU processing speed", "Monitor refresh rate", "Power supply energy efficiency", "RAM speed"],
+    correct: 2,
+    explanation: "The 80 PLUS system rates how efficiently a Power Supply Unit (PSU) converts AC power. Higher ratings mean less energy waste."
+  },
+  {
+    q: "Which type of maintenance involves applying a software update after discovering a security vulnerability in the operating system?",
+    options: ["Predictive", "Evolutionary", "Preventive", "Corrective"],
+    correct: 2,
+    explanation: "Applying regular updates and security patches is preventive maintenance — scheduled actions to keep systems in good working condition."
+  },
+  {
+    q: "A technician notices a computer is consistently running hot. They use monitoring tools to track temperature trends and schedule a fan replacement before failure. This is an example of:",
+    options: ["Corrective maintenance", "Predictive maintenance", "Evolutionary maintenance", "Preventive maintenance"],
+    correct: 1,
+    explanation: "Predictive maintenance uses diagnostic tools and data analytics to anticipate failures before they occur — exactly what this technician is doing."
+  },
+  {
+    q: "Before opening a computer case to clean internal components, which of the following should you do FIRST?",
+    options: ["Put on anti-static gloves", "Turn off the computer and unplug the power cable", "Remove the RAM sticks", "Open the BIOS settings"],
+    correct: 1,
+    explanation: "Safety first — always shut down and unplug the computer before accessing internal components. This prevents electric shock and damage."
+  },
+  {
+    q: "What is the primary function of the GPU in a computer system?",
+    options: ["Manages long-term file storage", "Handles graphics rendering and computational tasks", "Controls system boot settings", "Provides temporary data storage for the CPU"],
+    correct: 1,
+    explanation: "The GPU (Graphics Processing Unit) handles graphics rendering and can also accelerate certain computational tasks like video editing and machine learning."
+  },
+  {
+    q: "Which connector type is preferred for high-resolution displays (4K and above) and carries audio?",
+    options: ["VGA", "DVI", "HDMI", "DisplayPort"],
+    correct: 3,
+    explanation: "DisplayPort is capable of high resolutions and refresh rates, and is preferred by high-end graphics cards for 4K+ displays. It also carries audio."
+  },
+  {
+    q: "An organisation upgrades all desktop computers from HDDs to SSDs to improve performance across the business. Which maintenance type does this represent?",
+    options: ["Corrective", "Predictive", "Evolutionary", "Preventive"],
+    correct: 2,
+    explanation: "Evolutionary maintenance involves upgrading systems to maintain optimal performance as technology advances and business needs change."
+  },
+  {
+    q: "Which of the following is NOT a recommended step when performing SSD-specific maintenance?",
+    options: ["Keep the OS and firmware up to date", "Run defragmentation regularly", "Keep at least 10–20% free space", "Ensure TRIM is enabled"],
+    correct: 1,
+    explanation: "SSDs do NOT need to be defragmented. Windows automatically disables defragmentation for SSDs and performs TRIM operations instead."
+  },
+  {
+    q: "What information should be included in a maintenance log when recording an activity?",
+    options: ["Only the date and the technician's name", "Date, description of task, equipment ID, parts replaced, technician name, and observations", "The equipment's warranty number only", "Only a description of the fault"],
+    correct: 1,
+    explanation: "A complete maintenance log must include date/time, description of the task, equipment identification, parts replaced or modified, technician responsible, and relevant notes."
+  }
+];
+
+let quizAnswered = new Array(quizData.length).fill(false);
+let quizScore = 0;
+
+function buildQuiz() {
+  const container = document.getElementById('quiz-questions');
+  container.innerHTML = '';
+  quizData.forEach((q, qi) => {
+    const letters = ['A', 'B', 'C', 'D'];
+    const optionsHTML = q.options.map((opt, oi) =>
+      `<div class="option" id="q${qi}o${oi}" onclick="selectOption(${qi}, ${oi})">
+        <div class="opt-letter">${letters[oi]}</div>${opt}
+      </div>`
+    ).join('');
+    container.innerHTML += `
+      <div class="card" id="q${qi}">
+        <div class="q-head">
+          <div class="q-number">${qi + 1}</div>
+          <div class="q-text">${q.q}</div>
+        </div>
+        <div class="options">${optionsHTML}</div>
+        <div class="feedback" id="fb${qi}"></div>
+        <button class="check-btn" id="cb${qi}" onclick="checkAnswer(${qi})" disabled>Check Answer</button>
+      </div>`;
+  });
+}
+
+function selectOption(qi, oi) {
+  if (quizAnswered[qi]) return;
+  document.querySelectorAll(`#q${qi} .option`).forEach(el => el.classList.remove('selected'));
+  const el = document.getElementById(`q${qi}o${oi}`);
+  if (el) el.classList.add('selected');
+  document.getElementById(`cb${qi}`).disabled = false;
+  document.getElementById(`cb${qi}`).dataset.selected = oi;
+}
+
+function checkAnswer(qi) {
+  if (quizAnswered[qi]) return;
+  const q = quizData[qi];
+  const selected = parseInt(document.getElementById(`cb${qi}`).dataset.selected);
+  const fb = document.getElementById(`fb${qi}`);
+  quizAnswered[qi] = true;
+
+  document.querySelectorAll(`#q${qi} .option`).forEach(el => el.classList.add('locked'));
+
+  if (selected === q.correct) {
+    quizScore++;
+    document.getElementById(`q${qi}o${selected}`).classList.add('selected-correct');
+    fb.textContent = '✓ Correct! ' + q.explanation;
+    fb.className = 'feedback correct show';
+  } else {
+    document.getElementById(`q${qi}o${selected}`).classList.add('selected-wrong');
+    document.getElementById(`q${qi}o${q.correct}`).classList.add('reveal-correct');
+    fb.textContent = '✗ Not quite. ' + q.explanation;
+    fb.className = 'feedback wrong show';
+  }
+
+  document.getElementById(`cb${qi}`).disabled = true;
+  updateQuizScore();
+
+  if (quizAnswered.every(Boolean)) showQuizResults();
+}
+
+function updateQuizScore() {
+  const answered = quizAnswered.filter(Boolean).length;
+  document.getElementById('quiz-score').textContent = `${quizScore} / ${quizData.length}`;
+  document.getElementById('quiz-progress').style.width = `${(answered / quizData.length) * 100}%`;
+}
+
+function showQuizResults() {
+  const pct = Math.round((quizScore / quizData.length) * 100);
+  const res = document.getElementById('quiz-results');
+  res.classList.add('show');
+  document.getElementById('quiz-results-score').textContent = `${quizScore}/${quizData.length}`;
+  document.getElementById('quiz-results-icon').textContent = pct >= 80 ? '🎉' : pct >= 50 ? '👍' : '📚';
+  document.getElementById('quiz-results-title').textContent = pct >= 80 ? 'Excellent work!' : pct >= 50 ? 'Good effort!' : 'Keep studying!';
+  document.getElementById('quiz-results-msg').textContent = pct >= 80
+    ? 'You have a strong understanding of ICT maintenance concepts.'
+    : pct >= 50
+    ? 'Review the explanations above and try again.'
+    : 'Go back through your resource material and try again.';
+}
+
+function resetQuiz() {
+  quizAnswered = new Array(quizData.length).fill(false);
+  quizScore = 0;
+  buildQuiz();
+  updateQuizScore();
+  document.getElementById('quiz-results').classList.remove('show');
+}
+
+// ─── SORT ACTIVITY DATA ────────────────────────────────────────────────────────
+const sortItems = [
+  { id: 's1', text: 'Monitoring CPU temperature trends to predict cooling failure', type: 'predictive' },
+  { id: 's2', text: 'Running disk cleanup and applying OS security patches weekly', type: 'preventive' },
+  { id: 's3', text: 'Using AI to analyse error logs and forecast drive failure', type: 'predictive' },
+  { id: 's4', text: 'Replacing a faulty RAM module after a system crash', type: 'corrective' },
+  { id: 's5', text: 'Physically cleaning dust from computer fans every six months', type: 'preventive' },
+  { id: 's6', text: 'Upgrading all office computers from HDDs to SSDs', type: 'evolutionary' },
+  { id: 's7', text: 'Troubleshooting and reinstalling a corrupted printer driver', type: 'corrective' },
+  { id: 's8', text: 'Migrating to a new cloud-based email platform', type: 'evolutionary' },
+  { id: 's9', text: 'Scheduling weekly automatic data backups', type: 'preventive' },
+  { id: 's10', text: 'Resolving a blue screen error by identifying the faulty component', type: 'corrective' },
+  { id: 's11', text: 'Using performance monitoring tools to detect abnormal memory usage before it causes a crash', type: 'predictive' },
+  { id: 's12', text: 'Adding additional RAM to improve performance as workloads increase', type: 'evolutionary' }
+];
+
+let draggedId = null;
+
+function buildSort() {
+  const bank = document.getElementById('sort-bank');
+  bank.innerHTML = '';
+  const shuffled = [...sortItems].sort(() => Math.random() - 0.5);
+  shuffled.forEach(item => {
+    const el = document.createElement('div');
+    el.className = 'drag-item';
+    el.id = `di-${item.id}`;
+    el.draggable = true;
+    el.dataset.id = item.id;
+    el.dataset.type = item.type;
+    el.textContent = item.text;
+    el.addEventListener('dragstart', dragStart);
+    el.addEventListener('dragend', dragEnd);
+    bank.appendChild(el);
+  });
+  ['predictive','preventive','corrective','evolutionary'].forEach(t => {
+    document.getElementById(`zone-${t}`).innerHTML = '';
+  });
+  const fb = document.getElementById('sort-feedback');
+  fb.className = 'feedback';
+  fb.textContent = '';
+}
+
+function dragStart(e) {
+  draggedId = e.target.dataset.id;
+  e.target.classList.add('dragging');
+  e.dataTransfer.effectAllowed = 'move';
+}
+function dragEnd(e) { e.target.classList.remove('dragging'); }
+function allowDrop(e) { e.preventDefault(); e.dataTransfer.dropEffect = 'move'; }
+function dragEnter(e) { e.currentTarget.classList.add('drag-over'); }
+function dragLeave(e) { e.currentTarget.classList.remove('drag-over'); }
+
+function dropItem(e) {
+  e.preventDefault();
+  e.currentTarget.classList.remove('drag-over');
+  if (!draggedId) return;
+  const el = document.getElementById(`di-${draggedId}`);
+  if (el) e.currentTarget.appendChild(el);
+  draggedId = null;
+}
+
+function checkSort() {
+  let correct = 0, total = sortItems.length;
+  sortItems.forEach(item => {
+    const el = document.getElementById(`di-${item.id}`);
+    if (!el) return;
+    const parent = el.closest('.drag-zone');
+    if (parent && parent.dataset.type === item.type) {
+      el.classList.add('correct-placed');
+      el.classList.remove('wrong-placed');
+      correct++;
+    } else {
+      el.classList.add('wrong-placed');
+      el.classList.remove('correct-placed');
+    }
+  });
+  const fb = document.getElementById('sort-feedback');
+  const pct = Math.round((correct / total) * 100);
+  if (correct === total) {
+    fb.textContent = `✓ Perfect! All ${total} items sorted correctly.`;
+    fb.className = 'feedback correct show';
+  } else {
+    fb.textContent = `You got ${correct} out of ${total} correct (${pct}%). Items highlighted in red are in the wrong column. Review the definitions above and try again.`;
+    fb.className = 'feedback wrong show';
+  }
+}
+
+function resetSort() { buildSort(); }
+
+// ─── MATCH ACTIVITY DATA ─────────────────────────────────────────────────────
+const matchPairs = [
+  { term: 'Motherboard', def: 'The printed circuit board that connects all essential components and determines what hardware is compatible' },
+  { term: 'PSU (Power Supply Unit)', def: 'Provides power to all components inside a computer; rated for efficiency using the 80 PLUS system' },
+  { term: 'BIOS / UEFI', def: 'Firmware that determines how the computer boots and manages hardware settings before the OS loads' },
+  { term: 'SLA', def: 'A contract defining the expected level of service, how it is measured, and penalties if targets are not met' },
+  { term: 'CHKDSK', def: 'A Windows tool that checks for and repairs file system errors and bad sectors on a storage drive' },
+  { term: 'Sanitisation', def: 'The process of securely erasing all data from storage media before equipment is disposed of' },
+  { term: 'GPU', def: 'Handles graphics rendering and can accelerate computational tasks such as video editing and AI processing' },
+  { term: 'RAM', def: 'Temporary, volatile memory used by the CPU to store data that is currently being processed' },
+  { term: 'Escalation procedure', def: 'A defined process for passing an unresolved support issue to a higher level of expertise' },
+  { term: 'Preventive maintenance', def: 'Scheduled actions such as cleaning, updates, and backups performed regularly to avoid future problems' }
+];
+
+let matchSelected = { term: null, def: null };
+let matchCorrect = 0;
+const matchTotal = matchPairs.length;
+
+function buildMatch() {
+  matchCorrect = 0;
+  matchSelected = { term: null, def: null };
+  if (document.getElementById('match-score')) updateMatchScore();
+
+  const terms = document.getElementById('match-terms');
+  const defs = document.getElementById('match-defs');
+  terms.innerHTML = '';
+  defs.innerHTML = '';
+  document.getElementById('match-feedback').className = 'feedback';
+  document.getElementById('match-feedback').textContent = '';
+  document.getElementById('match-results').classList.remove('show');
+
+  const shuffledDefs = [...matchPairs].sort(() => Math.random() - 0.5);
+
+  matchPairs.forEach((pair, i) => {
+    const t = document.createElement('div');
+    t.className = 'match-term';
+    t.textContent = pair.term;
+    t.dataset.index = i;
+    t.onclick = () => selectTerm(i, t);
+    terms.appendChild(t);
+  });
+
+  shuffledDefs.forEach((pair, i) => {
+    const d = document.createElement('div');
+    d.className = 'match-def';
+    d.textContent = pair.def;
+    d.dataset.term = pair.term;
+    d.onclick = () => selectDef(pair.term, d);
+    defs.appendChild(d);
+  });
+}
+
+function selectTerm(index, el) {
+  if (el.classList.contains('matched-correct')) return;
+  document.querySelectorAll('.match-term').forEach(e => e.classList.remove('selected'));
+  el.classList.add('selected');
+  matchSelected.term = { index, el };
+  if (matchSelected.def) attemptMatch();
+}
+
+function selectDef(term, el) {
+  if (el.classList.contains('matched-correct')) return;
+  document.querySelectorAll('.match-def').forEach(e => e.classList.remove('selected'));
+  el.classList.add('selected');
+  matchSelected.def = { term, el };
+  if (matchSelected.term) attemptMatch();
+}
+
+function attemptMatch() {
+  const { term, def } = matchSelected;
+  const termData = matchPairs[term.index];
+  const fb = document.getElementById('match-feedback');
+
+  if (termData.term === def.term) {
+    term.el.classList.remove('selected'); term.el.classList.add('matched-correct');
+    def.el.classList.remove('selected'); def.el.classList.add('matched-correct');
+    matchCorrect++;
+    fb.textContent = '✓ Correct match!';
+    fb.className = 'feedback correct show';
+  } else {
+    term.el.classList.add('matched-wrong');
+    def.el.classList.add('matched-wrong');
+    fb.textContent = `✗ Not quite. "${termData.term}" doesn't match that definition. Try again.`;
+    fb.className = 'feedback wrong show';
+    setTimeout(() => {
+      term.el.classList.remove('matched-wrong', 'selected');
+      def.el.classList.remove('matched-wrong', 'selected');
+      fb.className = 'feedback';
+    }, 1200);
+  }
+
+  matchSelected = { term: null, def: null };
+  updateMatchScore();
+  if (matchCorrect === matchTotal) {
+    document.getElementById('match-results-score').textContent = `${matchTotal}/${matchTotal}`;
+    document.getElementById('match-results').classList.add('show');
+  }
+}
+
+function updateMatchScore() {
+  document.getElementById('match-score').textContent = `${matchCorrect} / ${matchTotal}`;
+  document.getElementById('match-progress').style.width = `${(matchCorrect / matchTotal) * 100}%`;
+}
+
+function resetMatch() { buildMatch(); }
+
+// ─── SCENARIO CHALLENGE DATA ─────────────────────────────────────────────────
+const scenarios = [
+  {
+    title: 'The overheating server',
+    context: 'You are a junior ICT technician at a logistics company. You receive a helpdesk ticket: the main file server is shutting down unexpectedly every afternoon. Other staff rely on this server for daily operations.',
+    question: 'What is the FIRST step you should take?',
+    options: [
+      { text: 'Open the server case immediately and inspect the cooling fans', correct: false, fb: 'Not yet — before opening any equipment, you must turn it off, unplug it, and follow safe access procedures. Jumping straight in could cause damage or injury.' },
+      { text: 'Gather information: check server logs, error messages, and confirm the shutdown pattern before touching the hardware', correct: true, fb: 'Correct! Proper diagnosis starts with gathering information — review error logs, identify patterns, and document findings before any physical intervention. This aligns with the "Identify faulty ICT equipment" step.' },
+      { text: 'Immediately order a replacement server to avoid further downtime', correct: false, fb: 'Ordering replacements without diagnosing the issue first wastes resources and time. Diagnosis always comes before a repair or replacement plan.' },
+      { text: 'Call the manufacturer and ask them to fix it', correct: false, fb: 'While escalation may eventually be needed, the first step is always to gather information and attempt to diagnose the issue at your level of expertise.' }
+    ]
+  },
+  {
+    title: 'The unsafe workspace',
+    context: 'You arrive at a branch office to perform routine maintenance on several desktop computers. You notice the workstation area is cluttered, cables are running across the floor, and the room is quite warm. There is no anti-static mat in sight.',
+    question: 'According to WHS procedures, what should you do before beginning maintenance?',
+    options: [
+      { text: 'Begin maintenance anyway — the quicker the better', correct: false, fb: 'WHS standards require you to assess and address safety risks before beginning work, not ignore them. Speed should never take priority over safety.' },
+      { text: 'Address the hazards first: clear the walkway, report the temperature issue, retrieve your PPE (anti-static mat/wrist strap), then begin', correct: true, fb: 'Correct! WHS procedures require you to maintain a safe working environment. This includes ensuring proper ventilation, clear walkways, and correct PPE before beginning work on any equipment.' },
+      { text: 'Just wear gloves and proceed — that is sufficient PPE', correct: false, fb: 'Gloves alone are not sufficient. Anti-static protection is critical for electronic components, and the environmental hazards (cables, temperature) still need to be addressed.' },
+      { text: 'Refuse to do any work until a new room is provided', correct: false, fb: 'While it is appropriate to raise concerns, a reasonable response is to address manageable hazards and report issues through proper channels — not refuse all work.' }
+    ]
+  },
+  {
+    title: 'The software patch decision',
+    context: 'A critical Windows security update has been released by Microsoft. Your manager asks you to deploy it across all 40 staff computers as soon as possible.',
+    question: 'What is the correct approach before deploying the update organisation-wide?',
+    options: [
+      { text: 'Deploy it immediately to all computers to close the security threat as fast as possible', correct: false, fb: 'While urgent patches are important, deploying without testing can cause software conflicts across the organisation. The monthly schedule exists precisely so administrators can prepare.' },
+      { text: 'Test the update on one or two computers first, check for conflicts with business software, then deploy organisation-wide with approval', correct: true, fb: 'Correct! Organisational procedures require that updates be tested and checked by technicians before rolling out across a company. This prevents updates from disrupting critical software used by staff.' },
+      { text: 'Ignore the update — security patches often cause more problems than they solve', correct: false, fb: 'This is incorrect and risky. OS updates close security holes that hackers and malware exploit. Ignoring them leaves the organisation vulnerable.' },
+      { text: 'Ask each staff member to install the update themselves', correct: false, fb: 'In a workplace environment, regular users should not have administrator access to install system updates. This is controlled by the ICT team to ensure consistency and security.' }
+    ]
+  },
+  {
+    title: 'The broken printer',
+    context: 'The marketing department\'s printer has stopped printing. It powers on but nothing prints, and the screen shows an error. Your manager has asked you to fix it.',
+    question: 'Which sequence of actions is MOST appropriate?',
+    options: [
+      { text: 'Order a new printer straight away', correct: false, fb: 'Replacing equipment without diagnosis first is wasteful. Fault diagnosis is always required before developing a replacement plan.' },
+      { text: 'Diagnose the issue (check error message, run nozzle check, check connections), document findings, attempt repair, and report to your supervisor', correct: true, fb: 'Correct! This follows the proper process: identify the fault, test and diagnose, document, repair if within your authority, and report. This aligns with Element 2 of ICTSAS309.' },
+      { text: 'Disassemble the printer to look for the fault', correct: false, fb: 'Disassembling equipment without diagnosis and without following manufacturer guidelines risks voiding the warranty and causing further damage.' },
+      { text: 'Tell the team to use another printer and submit a helpdesk ticket with no further action', correct: false, fb: 'While redirecting the team is a reasonable short-term step, you should still diagnose and document the fault before escalating. Simply logging it without any diagnosis is not sufficient.' }
+    ]
+  },
+  {
+    title: 'The nearly full drive',
+    context: 'While investigating why a staff member\'s computer is running slowly, you run diagnostics and discover the main SSD has only 4% free space remaining.',
+    question: 'What is the most appropriate corrective and preventive action?',
+    options: [
+      { text: 'Defragment the SSD to free up space', correct: false, fb: 'SSDs should NOT be defragmented. Windows automatically disables this for SSDs and uses TRIM instead. Defragmentation can actually reduce an SSD\'s lifespan.' },
+      { text: 'Free up space (e.g. move files to cloud/external storage, clear temp files using Storage Sense), then document the issue and recommend minimum free space monitoring', correct: true, fb: 'Correct! The fix is to free up space — move files, clear temp files with Storage Sense. SSD best practice is to maintain at least 10–20% free space. Documenting and recommending preventive monitoring is good practice.' },
+      { text: 'Replace the entire computer immediately', correct: false, fb: 'A full drive does not require a full computer replacement. Freeing up storage space or upgrading the SSD are far more appropriate responses.' },
+      { text: 'Tell the staff member to delete all files they think they don\'t need', correct: false, fb: 'Asking users to delete files without guidance risks data loss. The ICT technician should manage this process following organisational procedures and backup protocols.' }
+    ]
+  },
+  {
+    title: 'The old hardware upgrade',
+    context: 'Your organisation\'s graphic design team has new requirements — they will now be working with 4K video editing software. Their current computers were purchased five years ago and have integrated graphics cards and 8GB RAM.',
+    question: 'Which maintenance type best describes the action required, and what is the most appropriate response?',
+    options: [
+      { text: 'Corrective maintenance — fix what is broken', correct: false, fb: 'The computers are not broken. This is not a fault situation — it is a change in business requirements requiring a system upgrade.' },
+      { text: 'Evolutionary maintenance — upgrade the hardware to meet new business needs. Recommend discrete GPUs and at least 32GB RAM', correct: true, fb: 'Correct! Evolutionary maintenance ensures IT infrastructure keeps pace with organisational requirements and technological advances. 4K video editing benefits significantly from a discrete GPU (e.g., NVIDIA) and more RAM.' },
+      { text: 'Preventive maintenance — run a disk cleanup and update drivers', correct: false, fb: 'Preventive maintenance addresses routine upkeep, not the need to upgrade hardware for new workload demands.' },
+      { text: 'Predictive maintenance — monitor the computers for signs of failure', correct: false, fb: 'Predictive maintenance anticipates failures — it does not address capability gaps caused by new business requirements.' }
+    ]
+  },
+  {
+    title: 'Disposing of old laptops',
+    context: 'Your organisation is replacing 15 old laptops. Before sending them to e-waste disposal, you need to ensure they are processed correctly.',
+    question: 'What must be done BEFORE the laptops are sent for e-waste disposal?',
+    options: [
+      { text: 'Just delete the files in each user\'s Documents folder', correct: false, fb: 'Deleting files from the Documents folder does not securely erase data. Files can easily be recovered using standard software. Proper sanitisation is required.' },
+      { text: 'Perform data sanitisation on all storage drives (securely erase all data), then send to a certified e-waste recycling facility in line with organisational policy', correct: true, fb: 'Correct! Sanitisation is mandatory before disposal. This includes securely erasing data from hard drives, removing credentials from network devices, and then disposing of hardware via certified e-waste facilities according to environmental guidelines.' },
+      { text: 'Put them in the general rubbish bin to save time', correct: false, fb: 'Disposing of ICT equipment in general waste is illegal in most jurisdictions and causes serious environmental harm. E-waste must be sent to certified recycling facilities.' },
+      { text: 'Format the C drive, then donate them directly to a charity without further steps', correct: false, fb: 'A standard format may not fully erase all data. Proper sanitisation (secure erase) is required before any device leaves the organisation, regardless of where it goes.' }
+    ]
+  },
+  {
+    title: 'The escalation decision',
+    context: 'You have been troubleshooting a network connectivity issue for 45 minutes. You have tried restarting the router, checking cable connections, and running basic diagnostics, but the issue persists and is affecting six staff members who cannot access shared drives.',
+    question: 'What is the most appropriate next step?',
+    options: [
+      { text: 'Keep trying different solutions until you find one that works', correct: false, fb: 'While persistence is valuable, the SLA and organisational procedures specify escalation timelines. Continued unresolved attempts can extend downtime unnecessarily.' },
+      { text: 'Escalate the issue to the next support level, providing full documentation of the issue, steps taken, impact on users, and the time it was first noticed', correct: true, fb: 'Correct! Escalation procedures specify that when an issue cannot be resolved at your level, you escalate to the next level of expertise. You must provide all relevant documentation: equipment ID, error description, troubleshooting steps, impact, and time of onset.' },
+      { text: 'Tell the six staff members to work from home and close the ticket', correct: false, fb: 'This does not resolve the issue and fails to follow proper escalation and communication procedures. The ticket must remain open and be escalated.' },
+      { text: 'Call the internet service provider without informing your supervisor', correct: false, fb: 'External contacts should be made through established escalation channels and with the appropriate approval. Acting without informing your supervisor bypasses organisational procedures.' }
+    ]
+  }
+];
+
+let scIndex = 0;
+let scAnswered = new Array(scenarios.length).fill(false);
+let scScore = 0;
+
+function renderScenario() {
+  const sc = scenarios[scIndex];
+  const answered = scAnswered[scIndex];
+  document.getElementById('sc-counter').textContent = `Scenario ${scIndex + 1} of ${scenarios.length}`;
+  document.getElementById('sc-prev-btn').disabled = scIndex === 0;
+  document.getElementById('sc-next-btn').disabled = scIndex === scenarios.length - 1;
+
+  const choicesHTML = sc.options.map((opt, oi) =>
+    `<div class="sc-choice${answered ? (opt.correct ? ' sc-correct' : ' sc-wrong') + ' locked' : ''}" 
+      id="sco${oi}" onclick="chooseScenario(${oi})" data-correct="${opt.correct}">
+      <span>${opt.correct && answered ? '✓' : !opt.correct && answered ? '✗' : '○'}</span>
+      <span>${opt.text}</span>
+    </div>`
+  ).join('');
+
+  let feedbackHTML = '';
+  if (answered) {
+    const chosen = sc.options.find(o => o._chosen);
+    const correct = sc.options.find(o => o.correct);
+    feedbackHTML = `<div class="feedback ${chosen && chosen.correct ? 'correct' : 'wrong'} show" style="margin-top:0.75rem;">
+      ${correct.fb}
+    </div>`;
+  }
+
+  document.getElementById('scenario-content').innerHTML = `
+    <div class="scenario-box">
+      <div class="scenario-label">Scenario ${scIndex + 1}</div>
+      <h3>${sc.title}</h3>
+      <p>${sc.context}</p>
+    </div>
+    <div class="card">
+      <div class="q-head" style="margin-bottom:0.75rem;">
+        <div class="q-number">${scIndex + 1}</div>
+        <div class="q-text">${sc.question}</div>
+      </div>
+      <div class="scenario-choices">${choicesHTML}</div>
+      ${feedbackHTML}
+    </div>`;
+}
+
+function chooseScenario(oi) {
+  if (scAnswered[scIndex]) return;
+  const sc = scenarios[scIndex];
+  sc.options.forEach(o => o._chosen = false);
+  sc.options[oi]._chosen = true;
+  scAnswered[scIndex] = true;
+  if (sc.options[oi].correct) scScore++;
+  updateScScore();
+  renderScenario();
+}
+
+function updateScScore() {
+  const answered = scAnswered.filter(Boolean).length;
+  document.getElementById('sc-score').textContent = `${scScore} / ${scenarios.length}`;
+  document.getElementById('sc-progress').style.width = `${(answered / scenarios.length) * 100}%`;
+}
+
+function scNav(dir) {
+  scIndex = Math.max(0, Math.min(scenarios.length - 1, scIndex + dir));
+  renderScenario();
+}
+
+function resetScenarios() {
+  scIndex = 0;
+  scScore = 0;
+  scAnswered = new Array(scenarios.length).fill(false);
+  scenarios.forEach(sc => sc.options.forEach(o => o._chosen = false));
+  updateScScore();
+  renderScenario();
+}
+
+// ─── TAB NAVIGATION ──────────────────────────────────────────────────────────
+function showPanel(id, tab) {
+  document.querySelectorAll('.activity-panel').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.nav-tab').forEach(t => t.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  tab.classList.add('active');
+  window.scrollTo(0, 0);
+}
+
+// ─── INIT ────────────────────────────────────────────────────────────────────
+function initAll() {
+  if (document.getElementById('fc-question')) renderCard();
+  if (document.getElementById('quiz-questions')) buildQuiz();
+  if (document.getElementById('sort-bank')) buildSort();
+  if (document.getElementById('match-terms')) buildMatch();
+  if (document.getElementById('scenario-content')) renderScenario();
+}
+
+if (document.readyState === 'loading') {
+  document.addEventListener('DOMContentLoaded', initAll);
+} else {
+  initAll();
+}
+</script>
+</body>
+</html>
